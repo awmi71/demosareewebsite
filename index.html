@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAAYA - কায়া | Premium Traditional & Trendy Wear</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'bounce-subtle': 'bounce-subtle 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'bounce-subtle': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        .glassmorphism {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-overlay {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .collection-item {
+            transition: all 0.3s ease;
+        }
+        
+        .collection-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Hide scrollbar for menu overlay */
+        .menu-overlay::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .menu-overlay {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gray-50 overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo/Brand -->
+                <div class="text-white font-playfair text-2xl font-bold">
+                    KAAYA
+                </div>
+                
+                <!-- Menu Trigger -->
+                <button id="menuTrigger" class="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg flex items-center justify-center hover:from-amber-600 hover:to-amber-800 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    <i class="fas fa-bars text-white text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Menu Overlay -->
+    <div id="menuOverlay" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50" id="menuBackdrop"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 max-w-[90%] menu-overlay rounded-2xl shadow-2xl p-8">
+            <button id="closeMenu" class="absolute top-4 right-4 text-gray-600 hover:text-gray-900 transition-colors duration-300">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <nav class="space-y-6">
+                <a href="#overview" class="block text-center font-playfair text-xl text-gray-800 hover:text-amber-600 transition-colors duration-300 border-b border-gray-200 pb-2">Overview</a>
+                <a href="#collection" class="block text-center font-playfair text-xl text-gray-800 hover:text-amber-600 transition-colors duration-300 border-b border-gray-200 pb-2">Collection</a>
+                <a href="#reviews" class="block text-center font-playfair text-xl text-gray-800 hover:text-amber-600 transition-colors duration-300 border-b border-gray-200 pb-2">Reviews</a>
+                <a href="#about" class="block text-center font-playfair text-xl text-gray-800 hover:text-amber-600 transition-colors duration-300 border-b border-gray-200 pb-2">About</a>
+                <a href="#contact" class="block text-center font-playfair text-xl text-gray-800 hover:text-amber-600 transition-colors duration-300">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="overview" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="images/kaaya.jpg" alt="KAAYA Saree" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <!-- Glassmorphism Info Card -->
+                <div class="glassmorphism rounded-2xl p-8 max-w-md">
+                    <div class="flex items-center gap-2 text-white mb-4">
+                        <i class="fas fa-map-marker-alt text-amber-400 text-lg"></i>
+                        <span class="font-medium">Rampura Banasree, Dhaka</span>
+                    </div>
+                    
+                    <div class="space-y-3 text-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                            <span class="text-sm">Open Now</span>
+                        </div>
+                        <div class="text-sm opacity-90">
+                            <div>Monday - Friday: 10:00 AM - 8:00 PM</div>
+                            <div>Saturday: 10:00 AM - 9:00 PM</div>
+                            <div>Sunday: 11:00 AM - 7:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Title -->
+                <div class="text-center lg:text-right">
+                    <h1 class="hero-title text-5xl lg:text-7xl font-playfair font-bold text-white mb-6">
+                        KAAYA - কায়া
+                    </h1>
+                    <p class="hero-subtitle text-lg lg:text-xl text-white mb-8">
+                        Always ready to serve you with the best trendy and traditional wear. <i class="fas fa-sparkles text-amber-300"></i>
+                    </p>
+                    
+                    <!-- Shop Now Button -->
+                    <a href="#collection" class="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl">
+                        <i class="fas fa-shopping-bag"></i>
+                        Shop Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Collection Section -->
+    <section id="collection" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="h2-premium text-4xl lg:text-5xl font-playfair font-bold text-center mb-16">
+                Our Collection
+                <i class="fas fa-gem text-amber-400 text-2xl ml-3"></i>
+            </h2>
+            
+            <div class="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/tomosha.jpg" alt="Tomosha Collection" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">Tomosha</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-star text-amber-400 text-xs"></i> Elegant traditional wear</p>
+                    </div>
+                </div>
+                
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/sahar.jpg" alt="Sahar Collection" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">Sahar</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-star text-amber-400 text-xs"></i> Contemporary designs</p>
+                    </div>
+                </div>
+                
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/thima.jpg" alt="Thima Collection" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">Thima</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-star text-amber-400 text-xs"></i> Premium quality fabric</p>
+                    </div>
+                </div>
+                
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/piali.jpg" alt="Piali Collection" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">Piali</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-star text-amber-400 text-xs"></i> Classic designs</p>
+                    </div>
+                </div>
+                
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/churi.jpg" alt="Churi Collection" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">Churi</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-star text-amber-400 text-xs"></i> Vibrant colors</p>
+                    </div>
+                </div>
+                
+                <div class="collection-item overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="images/kaaya.jpg" alt="KAAYA Signature" class="w-full h-48 object-cover">
+                    <div class="p-3 bg-white">
+                        <h3 class="h3-elegant text-sm font-playfair font-semibold mb-1">KAAYA Signature</h3>
+                        <p class="text-gray-600 text-xs"><i class="fas fa-crown text-amber-400 text-xs"></i> Exclusive collection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="h2-premium text-4xl lg:text-5xl font-playfair font-bold text-center mb-16">
+                Customer Reviews
+                <i class="fas fa-heart text-red-400 text-2xl ml-3"></i>
+            </h2>
+            
+            <div class="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="review-card p-3">
+                    <img src="images/review1.jpg" alt="Customer Review 1" class="w-full h-24 object-cover rounded-lg mb-2">
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-xs mb-2">"Absolutely love the quality!"</p>
+                    <p class="text-xs text-gray-600"><i class="fas fa-user-circle text-gray-400 mr-1"></i>- Sarah Ahmed</p>
+                </div>
+                
+                <div class="review-card p-3">
+                    <img src="images/review2.jpg" alt="Customer Review 2" class="w-full h-24 object-cover rounded-lg mb-2">
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-xs mb-2">"Beautiful collection!"</p>
+                    <p class="text-xs text-gray-600"><i class="fas fa-user-circle text-gray-400 mr-1"></i>- Fatema Rahman</p>
+                </div>
+                
+                <div class="review-card p-3">
+                    <img src="images/review3.jpg" alt="Customer Review 3" class="w-full h-24 object-cover rounded-lg mb-2">
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-xs mb-2">"Perfect blend!"</p>
+                    <p class="text-xs text-gray-600"><i class="fas fa-user-circle text-gray-400 mr-1"></i>- Nusrat Jahan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="h2-premium text-4xl lg:text-5xl font-playfair font-bold text-center mb-16">
+                About KAAYA
+                <i class="fas fa-info-circle text-purple-400 text-2xl ml-3"></i>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                    At KAAYA - কায়া, we celebrate the rich heritage of traditional wear while embracing contemporary fashion trends. 
+                    Our curated collection features the finest fabrics, intricate designs, and exceptional craftsmanship that 
+                    reflect the beauty and elegance of Bangladeshi culture.
+                </p>
+                <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                    Founded with a passion for preserving traditional artistry, KAAYA brings you exclusive collections that 
+                    blend timeless elegance with modern sophistication. Each piece in our collection tells a story of 
+                    craftsmanship, culture, and contemporary style.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Outlets Section -->
+    <section id="outlets" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="h2-premium text-4xl lg:text-5xl font-playfair font-bold text-center mb-16">
+                Our Outlets
+                <i class="fas fa-store text-green-400 text-2xl ml-3"></i>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="outlet-card">
+                        <i class="fas fa-map-pin text-amber-600 text-xl mb-3"></i>
+                        <div>
+                            <h3 class="font-semibold text-lg">Dhaka</h3>
+                            <p class="text-gray-600">Rampura Banasree</p>
+                        </div>
+                    </div>
+                    
+                    <div class="outlet-card">
+                        <i class="fas fa-map-pin text-amber-600 text-xl mb-3"></i>
+                        <div>
+                            <h3 class="font-semibold text-lg">Chittagong</h3>
+                            <p class="text-gray-600">GEC Circle</p>
+                        </div>
+                    </div>
+                    
+                    <div class="outlet-card">
+                        <i class="fas fa-map-pin text-amber-600 text-xl mb-3"></i>
+                        <div>
+                            <h3 class="font-semibold text-lg">Sylhet</h3>
+                            <p class="text-gray-600">Zindabazar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="outlet-card">
+                        <i class="fas fa-map-pin text-amber-600 text-xl mb-3"></i>
+                        <div>
+                            <h3 class="font-semibold text-lg">Rajshahi</h3>
+                            <p class="text-gray-600">Shaheb Bazar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="h2-premium text-4xl lg:text-5xl font-playfair font-bold text-center mb-16">
+                Contact Us
+                <i class="fas fa-envelope text-blue-400 text-2xl ml-3"></i>
+            </h2>
+            
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-center gap-3">
+                        <i class="fas fa-phone text-amber-600 text-lg"></i>
+                        <span class="text-lg">01326-999262</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-3">
+                        <i class="fas fa-envelope text-amber-600 text-lg"></i>
+                        <span class="text-lg">kaaya.ak24@gmail.com</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-6 pt-6">
+                        <a href="#" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        
+                        <a href="#" class="social-icon tiktok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sticky Shop Now Button -->
+    <div class="fixed bottom-6 right-6 z-40 lg:hidden">
+        <a href="#collection" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl">
+            <i class="fas fa-shopping-bag"></i>
+            Shop Now
+        </a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-2">© 2024 KAAYA - কায়া. All rights reserved.</p>
+                <p class="text-sm text-gray-400">Premium Traditional & Trendy Wear</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
